@@ -14,7 +14,7 @@ export default navbar([
   { text: '其他语言', link: '/otherLanguage/' },  // 注释
   { text: '软件', link: '/soft/tools/' },
   // { text: '面试', link: '/interview/' },  // 注释
-  { text: "组件文档", link: "https://azrng.github.io/nuget-docs/" },
+  { text: "组件文档", link: "https://azrng.github.io/nuget-packages/" },
   { text: '文章', link: '/classicArticle/' },
   { text: '生活', link: '/live/' },
   // { text: "临时", link: "/temp/" },  // 注释
