@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content="VuePress 2.0.0-rc.33" />
+    <meta name="theme" content="VuePress Theme Hope 2.0.0-rc.111" />
+    <style>
+      :root {
+        --vp-c-bg: #fff;
+      }
+
+      [data-theme="dark"] {
+        --vp-c-bg: #1b1b1f;
+      }
+
+      html,
+      body {
+        background: var(--vp-c-bg);
+      }
+    </style>
+    <script>
+      const userMode = localStorage.getItem("vuepress-theme-hope-scheme");
+      const systemDarkMode =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (userMode === "dark" || (userMode !== "light" && systemDarkMode)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LangChain 电商客服分阶段实践路线","datePublished":"2026-12-24T00:00:00.000Z","dateModified":"2026-12-24T07:35:18.000Z","author":[{"@type":"Person","name":"azrng"}]}</script><meta property="og:url" content="https://azrng.gitee.io/kbms/kbms/ai/llm/langchainPractice.html"><meta property="og:site_name" content="知识库"><meta property="og:title" content="LangChain 电商客服分阶段实践路线"><meta property="og:description" content="LangChain 电商客服分阶段实践路线 用一个真实的电商客服场景，把 LangChain 的核心组件按阶段串起来：从基础问答、对话记忆、RAG，到工具调用和复杂工作流。每个阶段只新增 1-2 个组件，边做边学。 阶段1：基础LLM交互 → 掌握核心组件 业务场景：用户咨询商品基础信息（如&quot;iPhone 15价格多少？&quot;） ✅ 产..."><meta property="og:type" content="article"><meta property="og:locale" content="zh-CN"><meta property="og:updated_time" content="2026-12-24T07:35:18.000Z"><meta property="article:author" content="azrng"><meta property="article:tag" content="Agent"><meta property="article:tag" content="RAG"><meta property="article:tag" content="LangChain"><meta property="article:published_time" content="2026-12-24T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-24T07:35:18.000Z"><script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?1f046e495f9c28ef302f30895bda829e";
+      var s = document.getElementsByTagName("script")[0]; 
+      s.parentNode.insertBefore(hm, s);
+    })();
+    </script><title>LangChain 电商客服分阶段实践路线 | 知识库</title><meta name="description" content="LangChain 电商客服分阶段实践路线 用一个真实的电商客服场景，把 LangChain 的核心组件按阶段串起来：从基础问答、对话记忆、RAG，到工具调用和复杂工作流。每个阶段只新增 1-2 个组件，边做边学。 阶段1：基础LLM交互 → 掌握核心组件 业务场景：用户咨询商品基础信息（如&quot;iPhone 15价格多少？&quot;） ✅ 产...">
+    <link rel="preload" href="/kbms/assets/style-F4thfZ1m.css" as="style"><link rel="stylesheet" href="/kbms/assets/style-F4thfZ1m.css">
+    <link rel="modulepreload" href="/kbms/assets/app-DJMr-RX5.js"><link rel="modulepreload" href="/kbms/assets/langchainPractice-CsJ2dVk3.js"><link rel="modulepreload" href="/kbms/assets/plugin-vue_export-helper-BDNMzG2s.js">
+    
+  </head>
+  <body>
+    <div id="app"><!--[--><!--[--><a href="#main-content" class="vp-skip-link sr-only">跳至主要内容</a><!----><!--]--><!--[--><!----><!--[--><!--]--><!--]--><!--]--></div>
+    <script type="module" src="/kbms/assets/app-DJMr-RX5.js" defer></script>
+  </body>
+</html>
