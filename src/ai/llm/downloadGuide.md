@@ -1,3 +1,17 @@
+---
+title: HuggingFace 下载超时/慢速应对方案
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - HuggingFace
+  - 模型下载
+---
+
 # HuggingFace 下载超时/慢速应对方案
 
 > 场景：从 huggingface.co（含 hf CDN 签名直链）下载大模型文件超时或只有几十~几百 KB/s。2026-10-24 两个真实案例（9.35 GB safetensors、4.6 GB gguf）沉淀的流程。
@@ -140,7 +154,7 @@ certutil -hashfile <文件> SHA256                 # Windows cmd
 
 ---
 
-# 案例档案
+## 案例档案
 
 ## 案例 1：`qwen3vl_8b_int8_convrot.safetensors`（9.35 GB，走魔搭）
 

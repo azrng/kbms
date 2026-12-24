@@ -1,13 +1,21 @@
+---
+title: 交互 HTML 实现原理（单文件互动短剧）
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - web
+tag:
+  - HTML
+  - Canvas
+  - 前端
+---
+
 # 交互 HTML 实现原理（单文件可离线播放的互动短剧）
 
-- 分析对象：一份约 20 MB 的单文件「互动短剧」HTML（同名文件有两份副本，字节完全相同）
-- 体积：21 438 862 B（约 20.45 MiB），**509 行**，其中 1 行占 96.85 %
-- 依赖：**零外部资源、零框架、零构建产物**——单文件自包含，双击即可离线打开
-- 外链：仅 3 个需用户主动点开的 `<a href>` 参考页链接，无任何远程资源加载
-- 全文件不含 `fetch` / `<video>` / `Worker` / `MediaSource` / `requestVideoFrameCallback` /
-  `localStorage` / `sessionStorage` / `indexedDB` / `getUserMedia`
-
-> 本文只讲机制，不复述剧情与题材内容。
+一份约 20 MB 的单文件「互动短剧」HTML：零外部资源、零框架、零构建产物，双击即可离线打开。本文以它为样本，拆解单文件互动短剧的播放器结构、状态机、分支叙事、手势处理与视觉适配等实现机制，不复述剧情与题材内容。
 
 ---
 

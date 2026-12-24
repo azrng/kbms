@@ -1,3 +1,17 @@
+---
+title: DevLogDashboard：轻量级 .NET 日志面板
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - dotNET
+tag:
+  - 日志
+  - 调试
+---
+
 # 告别控制台刷屏！我为 .NET 开发了一款轻量级日志面板
 
 > 导读：在开发调试 API 时，日志几乎是我们定位问题的第一现场。
@@ -429,5 +443,3 @@ DevLogDashboard 的灵感来源于 **Seq**、LogDashboard 和 MiniProfiler。
 - **支持结构化日志、请求链路追踪、基础搜索语法**
 - **适合开发环境，不适合替代生产级日志系统**
 
-如果这篇文章对你有帮助，欢迎 **点赞、在看、转发**。
-如果你对日志调试、.NET 工具链或者 DevLogDashboard 的后续功能有想法，也欢迎在留言区交流。💬

@@ -361,7 +361,8 @@ export const dataBaseSidebar = [
       "connectionSetup.md",
       "queryAndParameter.md",
       "typeMappingAndTraps.md",
-      "bestPracticesAndTroubleshoot.md"
+      "bestPracticesAndTroubleshoot.md",
+      "quack.md"
     ]
   },
   {
@@ -381,7 +382,7 @@ export const dataBaseSidebar = [
     text: "KingBaseEs",
     prefix: "/dataBase/kingBaseEs/",
     collapsible: true,
-    children: ["readme.md"]
+    children: ["readme.md", "dockerInstall.md"]
   },
   {
     text: "LiteDB",

@@ -172,3 +172,14 @@ apt-get install bin\Debug\netcoreapp3.1\my-app.1.0.0.deb
 ## 参考资料
 
 https://mp.weixin.qq.com/s/hFsQJSCIZ-hSWotMSy9zgQ | 太方便了，开源的 .NET Core 打包工具
+
+## Azure DevOps Server
+
+Azure DevOps Server 是微软的应用生命周期管理产品，支持需求管理、项目管理、源代码管理、自动化构建与测试、制品管理。云端版本是 Azure DevOps Services，本地版基于 SQL Server 后端。
+
+- 选择建议：需要把数据留在内网，或要访问 SQL Server Reporting Services 与 Azure DevOps 数据的集成报表时，选本地 Server；否则用托管的 Services。
+- 安装：官方下载页提供各版本安装包，本地测试可直接用免费的 **Azure DevOps Server Express**（限制 5 个活跃用户）。
+- 官方文档：[Azure DevOps Server](https://learn.microsoft.com/zh-cn/azure/devops/server/?view=azure-devops)
+- 下载地址：[Download Azure DevOps Server](https://learn.microsoft.com/en-us/azure/devops/server/download/azuredevopsserver?view=azure-devops#download-the-latest-release)
+- 入门实践：[Azure DevOps Server 入门实践与安装部署（B 站）](https://www.bilibili.com/video/BV1op4y1u7in)
+- 参考资料：[如何利用 Azure DevOps 快速实现自动化构建、测试、打包及部署](https://www.cnblogs.com/BrainDeveloper/p/12322251.html)

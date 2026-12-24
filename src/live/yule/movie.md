@@ -9,8 +9,6 @@ category:
   - 生活
 tag:
   - 电影
-# 是否显示到列表
-article: false
 ---
 
 ## 待看列表

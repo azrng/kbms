@@ -1,3 +1,17 @@
+---
+title: 用 AI 做小游戏：从创意到发布完整指南
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - 小游戏
+  - AI创作
+---
+
 # 用 AI 做小游戏：从创意到发布完整指南
 
 > 本文由两份未提交资料合并整理：
@@ -10,16 +24,16 @@
 
 ## 目录
 
-1. [方法论：αPop 的原创性策划](#一方法论apop-的原创性策划)
-2. [AI 小游戏 11 步工作流](#二ai-小游戏-11-步工作流)
-3. [提示词模板](#三提示词模板)
-4. [推荐工具](#四推荐工具)
-5. [教程与实战经验](#五教程与实战经验)
-6. [网络案例与灵感清单](#六网络案例与灵感清单)
-7. [群友作品](#七群友作品)
-8. [渠道与发行：抖音小站](#八渠道与发行抖音小站)
-9. [技能拆分：minigame-make 与 minigame-qa](#九技能拆分minigame-make-与-minigame-qa)
-10. [参考链接](#十参考链接)
+1. [方法论：αPop 的原创性策划](#一、方法论-αpop-的原创性策划)
+2. [AI 小游戏 11 步工作流](#二、ai-小游戏-11-步工作流)
+3. [提示词模板](#三、提示词模板)
+4. [推荐工具](#四、推荐工具)
+5. [教程与实战经验](#五、教程与实战经验)
+6. [网络案例与灵感清单](#六、网络案例与灵感清单)
+7. [群友作品](#七、群友作品)
+8. [渠道与发行：抖音小站](#八、渠道与发行-抖音小站)
+9. [技能拆分：minigame-make 与 minigame-qa](#九、技能拆分-minigame-make-与-minigame-qa)
+10. [参考链接](#十、参考链接)
 
 ---
 
@@ -315,7 +329,7 @@ Use quick previews while you work and leave enough time for a really sharp final
 - **Image-to-Pixel**：浏览器里的像素化编辑器，可将图片或视频转成像素风，调整像素尺寸、调色板和抖动效果。https://tezumie.github.io/Image-to-Pixel/editor/
 - **Rocketbox Motions GLB**：将 Microsoft Rocketbox 的 326 段人体动作捕捉整理成 GLB，包含待机、蹲姿和舞蹈等动作，MIT 许可。https://huggingface.co/datasets/codepawl/rocketbox-motions-glb
 - **方舟像素字体（Ark Pixel Font）**：开源黑体风格像素字体，提供 10px、12px 的等宽与比例版本，覆盖拉丁文字及中日韩字形，SIL OFL 1.1。https://github.com/TakWolf/ark-pixel-font
-- **Pixel Grove**：纯 JavaScript Canvas 编写的零图片像素动画素材库，4,000 个主题 × 5 种风格共 20,000 个 12fps 动画精灵，CC0 1.0 可免费商用，附 `llms.txt` 供 Agent 检索。[网页图鉴](https://goemon-labs.github.io/pixel-grove/) · [GitHub](https://github.com/goemon-labs/pixel-grove)
+- **Pixel Grove**：纯 JavaScript Canvas 编写的零图片像素动画素材库，4,000 个主题 × 5 种风格共 20,000 个 12fps 动画精灵，CC0 1.0 可免费商用，附 `llms.txt` 供 Agent 检索。[网页图鉴](https://goemon-labs.github.io/pixel-grove/) · [GitHub](https://github.com/goemon-labs/pixel-grove) · [llms.txt](https://goemon-labs.github.io/pixel-grove/llms.txt)
 - **Iron Documents**：欧洲板甲研究资料库，重点覆盖 1350–1500 年，适合历史题材游戏的角色盔甲和装备美术参考。https://irondocuments.de/
 
 ### UI 与动效参考
@@ -500,7 +514,7 @@ Use quick previews while you work and leave enough time for a really sharp final
 - [游戏开发提示词速查表](https://gamedev-cheatsheet.com)
 - [SpriteCook 教程](https://www.spritecook.ai/blog) · [文档](https://www.spritecook.ai/docs)
 - [pixelfx Skill](https://github.com/patch-gg/pixelfx)
-- [Pixel Grove](https://goemon-labs.github.io/pixel-grove/) · [GitHub](https://github.com/goemon-labs/pixel-grove)
+- [Pixel Grove](https://goemon-labs.github.io/pixel-grove/) · [GitHub](https://github.com/goemon-labs/pixel-grove) · [llms.txt](https://goemon-labs.github.io/pixel-grove/llms.txt)
 - [方舟像素字体](https://github.com/TakWolf/ark-pixel-font)
 - [Game UI Database](https://www.gameuidatabase.com/)
 - [Sakuga VFX](https://sakuga-vfx.vercel.app/gallery/)

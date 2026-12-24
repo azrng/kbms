@@ -1,3 +1,17 @@
+---
+title: Codex 本地代理配置指南
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - Codex
+  - 代理
+---
+
 # Codex 本地代理配置指南
 
 本文记录一次已验证的 Codex 重连问题排查与代理配置方法，适用于 Windows 上使用 FlClash 等本地 HTTP 代理客户端的场景。
@@ -6,7 +20,7 @@
 
 本机发现 FlClashCore 正在监听 `127.0.0.1:7890`，但 Codex 运行环境和用户环境中均未配置代理变量。因此新建了用户级配置文件：
 
-`C:\Users\Azrng\.codex\.env`
+`%USERPROFILE%\.codex\.env`
 
 文件内容如下：
 

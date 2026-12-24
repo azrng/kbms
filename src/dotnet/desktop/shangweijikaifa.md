@@ -40,3 +40,7 @@ UWP 是创建适用于 Windows 的客户端应用程序的众多方法之一。U
 
 ## 资料
 [https://mp.weixin.qq.com/s/jRW7_fWcDO3VkTNeVJ0-4Q](https://mp.weixin.qq.com/s/jRW7_fWcDO3VkTNeVJ0-4Q) | C## 开发上位机应用的一些选择
+
+## 参考资料
+
+- [Modbus 常用功能码汇总](https://mp.weixin.qq.com/s/lAdo6Zyth7BAEjWz2VuCYQ)（微信公众号）

@@ -449,3 +449,18 @@ SELECT grant_schema_privileges('order', 'zyp');
 -- 授予用户 360_app 对 ehrcda Schema 的权限，并允许转授权
 SELECT grant_schema_privileges('order', 'zyp', TRUE);
 ```
+## 批量更新（Dapper + UNNEST）
+
+PostgreSQL 场景下，用 `Dapper + UNNEST` 把多行更新合并为一次往返，通常是批量更新最快的写法。
+
+```csharp
+var ids = updates.Select(u => u.Id).ToArray();
+var processedAts = updates.Select(u => u.ProcessedAt).ToArray();
+
+await connection.ExecuteAsync(@"
+UPDATE orders
+SET processed_at = v.processed_at, status = 'Processed'
+FROM UNNEST(@Ids, @ProcessedAts) AS v(id, processed_at)
+WHERE orders.id = v.id",
+    new { Ids = ids, ProcessedAts = processedAts });
+```

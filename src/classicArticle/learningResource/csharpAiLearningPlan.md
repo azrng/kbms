@@ -1,3 +1,17 @@
+---
+title: C# + AI（LLM 方向）工程师完整学习计划
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - article
+tag:
+  - 学习计划
+  - AI
+---
+
 # C# + AI（LLM方向）工程师完整学习计划
 
 **针对岗位要求：AI/大语言模型（LLM）应用开发工程师 / .Net方向AI项目开发工程师**

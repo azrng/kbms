@@ -390,3 +390,7 @@ Console.ReadLine();
 
 编辑日志中的敏感信息：https://andrewlock.net/redacting-sensitive-data-with-microsoft-extensions-compliance/
 
+
+## 可视化面板
+
+- [DevLogDashboard](./compomemt/devLogDashboard.md)：面向开发调试阶段的轻量级日志面板，零配置、内存存储、浏览器实时查看。

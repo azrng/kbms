@@ -92,3 +92,12 @@ insert_final_newline = true
 ```
 
 > **记住一个原则：UTF-8 一路到底，乱码自然无处遁形。**
+
+## 日志库高频写盘排查（logs_2.sqlite）
+
+Codex 使用 `~/.codex/logs_2.sqlite` 记录日志。若发现磁盘被持续高频写入，可以按只读方式排查：
+
+- 一律使用只读连接：`file:$HOME/.codex/logs_2.sqlite?mode=ro`；不要删除文件，不要执行 `VACUUM`、`checkpoint`、`truncate`，不要改 schema、建 trigger 或 kill 进程。
+- 重点看 `logs_2.sqlite-wal` 是否持续增长，以及是否有旧的 Codex 进程仍占用已删除的 WAL。
+- 若 `id_delta` 很低、WAL 不持续增长、只有当前 Codex 进程正常打开文件，一般属于正常。
+- 需要修复时先列出方案与风险，确认后再执行。

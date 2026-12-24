@@ -11,6 +11,9 @@ export const aiSidebar = [
             "readme.md",
             "modelGuide.md",
             "deploy.md",
+            "downloadGuide.md",
+            "ragLearning.md",
+            "langchainPractice.md",
         ]
     },
     {
@@ -21,6 +24,7 @@ export const aiSidebar = [
             "readme.md",
             "lifePrompt.md",
             "workPrompt.md",
+            "wechatEmoji.md",
         ]
     },
     {
@@ -31,6 +35,7 @@ export const aiSidebar = [
             "readme.md",
             "claudeCode.md",
             "codex.md",
+            "codexProxy.md",
             "terminalAgents.md",
         ]
     },
@@ -42,6 +47,7 @@ export const aiSidebar = [
             "readme.md",
             "skills.md",
             "mcp.md",
+            "pluginsVsSkills.md",
         ]
     },
     {
@@ -54,6 +60,15 @@ export const aiSidebar = [
             "comfyui.md",
             "promptTools.md",
             "googlePlaySubscribe.md",
+        ]
+    },
+    {
+        text: "AI 创作",
+        prefix: "/ai/creation/",
+        collapsible: true,
+        children: [
+            "readme.md",
+            "minigame.md",
         ]
     },
     "projects.md",

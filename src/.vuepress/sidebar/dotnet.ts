@@ -3,6 +3,7 @@
 export const dotnetSidebar = [
   "readme.md",
   "cli.md",
+  "readings.md",
   {
     text: "教程",
     prefix: "/dotnet/jiaocheng/",
@@ -273,6 +274,7 @@ export const dotnetSidebar = [
           collapsible: true,
           children: ["loki.md",
             "keshihualogdashboard.md",
+            "devLogDashboard.md",
             "watchdog.md",
             "jackremotelog.md",
             "sejil.md"]

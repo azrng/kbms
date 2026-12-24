@@ -39,3 +39,4 @@ tag:
 
 - [Skills](./skills.md)：技能商城、Superpowers 工作流体系与各领域 Skill 清单。
 - [MCP](./mcp.md)：MCP 协议概述、商店、SDK 与 Claude Code 下的常用 MCP 配置。
+- [Plugins 与 Skills 的区别](./pluginsVsSkills.md)：Claude Code 中 `skills/` 目录与 `plugins/` 插件体系各自负责什么、如何配合。

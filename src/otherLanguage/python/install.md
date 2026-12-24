@@ -606,3 +606,33 @@ pip config set global.index-url https://mirrors.aliyun.com/pypi/simple/
 
 4. **清理临时文件**
    定期清理系统临时文件目录 `C:\Users\<用户名>\AppData\Local\Temp`
+## Dockerfile 示例（python:3.13-slim + uv）
+
+基于官方 Python 3.13 镜像，安装 uv 并利用 Docker 层缓存安装依赖：
+
+```dockerfile
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/* && \
+    curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    mv /root/.local/bin/uv /usr/local/bin/
+
+# 先复制依赖定义文件以利用 Docker 层缓存
+COPY pyproject.toml uv.lock ./
+
+RUN uv sync --frozen --no-dev
+
+COPY app.py ./
+COPY start.sh ./
+
+CMD ["sh", "start.sh"]
+```

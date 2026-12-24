@@ -5,13 +5,13 @@ date: 2026-04-03
 publish: true
 author: azrng
 isOriginal: true
+category:
+  - ai
 tag:
   - Claude Code
   - AI 编程
   - Skills
   - Plugins
-# 是否显示到列表
-article: false
 ---
 
 ## 先说结论

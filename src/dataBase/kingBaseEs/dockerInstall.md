@@ -1,3 +1,17 @@
+---
+title: Docker 部署人大金仓 KingbaseES
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - dataBase
+tag:
+  - KingbaseES
+  - Docker
+---
+
 # Docker 部署人大金仓 KingbaseES：镜像导入、PG 模式启动与连接验证
 
 > 摘要：本文以 KingbaseES V009R001C010B0004 x86_64 Docker 镜像为例，介绍 tar 镜像导入、按下载时间打标签、以 PostgreSQL 兼容模式启动容器，以及端口和数据库连接验证。示例用于测试环境，生产部署前应结合授权、数据持久化和安全要求调整。

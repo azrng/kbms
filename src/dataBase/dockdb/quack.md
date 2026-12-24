@@ -6,7 +6,7 @@ publish: true
 author: azrng
 isOriginal: true
 category:
-  - dotnet
+  - dataBase
 tag:
   - duckdb
   - quack

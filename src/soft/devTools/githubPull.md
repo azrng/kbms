@@ -1,3 +1,17 @@
+---
+title: Git 拉取 GitHub 卡死问题解决方案
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - soft
+tag:
+  - git
+  - 代理
+---
+
 # Git 拉取 GitHub 卡死问题解决方案
 
 > 场景：`git pull` / `git fetch` 长时间无响应直至超时，远程为 SSH 地址 `git@github.com`。

@@ -69,7 +69,8 @@ export const liveSidebar =
             children: [
                 "readme.md",
                 "joke.md",
-                "aiAssistant.md"
+                "aiAssistant.md",
+                "movie.md"
             ]
         }
     ];

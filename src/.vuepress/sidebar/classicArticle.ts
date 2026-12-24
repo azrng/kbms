@@ -20,6 +20,8 @@ export const classicArticleSidebar = [
             "studyMethod.md",
             "learningMethodology.md",
             "notSuchABadProgrammer.md",
+            "aiProductManager.md",
+            "csharpAiLearningPlan.md",
         ]
     }
 ];

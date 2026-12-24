@@ -25,6 +25,7 @@ export const webSidebar =
             "freeApi.md",
             "spa.md",
             "sucaishouji.md",
+            "interactiveHtml.md",
             "release.md"
         ]
     },

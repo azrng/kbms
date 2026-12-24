@@ -1,3 +1,17 @@
+---
+title: 微信动态表情包制作提示词（分步版）
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - 提示词
+  - 表情包
+---
+
 # 微信动态表情包制作提示词（分步版）
 
 > 用法：从第一步开始，**一次只发一步**的提示词给 AI，等它输出、你确认满意后再发下一步。
@@ -251,9 +265,9 @@ for p in files:
 
 | 名称 | 地址 | 用途 |
 | --- | --- | --- |
-| 表情包工坊 ray-sticker-shop | github.com/imraywang/ray-sticker-shop | Claude Code/Codex skill：一张角色图生成整套形象一致的动态表情包 + 微信投稿素材（封面/图标/横幅/赞赏图），240×240 自动压 500KB；其 references/wechat.md 有微信规范要点 |
-| Vane GPT 图像技能 | github.com/VaneAi888/vane-gpt-image-skills | GPT Image 2.6 玩法合集：照片转动态表情包（12 种画风、6 个主题、默认 16 张）、红包封面等 |
-| 贴纸/表情包灵感库 | sticker.app.weavefox.cn | 海量表情贴灵感，选题和聊天场景参考 |
-| GIF 工厂 | github.com/WoYun520/gif-factory | GIF Skill 合集：表情包（像素/插画/真人/宠物/粘土）、光栅卡、动态海报、动态签名等 |
+| 表情包工坊 ray-sticker-shop | https://github.com/imraywang/ray-sticker-shop | Claude Code/Codex skill：一张角色图生成整套形象一致的动态表情包 + 微信投稿素材（封面/图标/横幅/赞赏图），240×240 自动压 500KB；其 references/wechat.md 有微信规范要点 |
+| Vane GPT 图像技能 | https://github.com/VaneAi888/vane-gpt-image-skills | GPT Image 2.6 玩法合集：照片转动态表情包（12 种画风、6 个主题、默认 16 张）、红包封面等 |
+| 贴纸/表情包灵感库 | https://sticker.app.weavefox.cn | 海量表情贴灵感，选题和聊天场景参考 |
+| GIF 工厂 | https://github.com/WoYun520/gif-factory | GIF Skill 合集：表情包（像素/插画/真人/宠物/粘土）、光栅卡、动态海报、动态签名等 |
 
 用法：选题阶段浏览案例看别人怎么选主题、设计聊天场景；工具阶段 ray-sticker-shop 和 GIF 工厂可直接安装为 Agent skill 辅助量产。只借鉴思路，不抄角色和画面。

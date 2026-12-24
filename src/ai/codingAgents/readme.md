@@ -30,3 +30,4 @@ tag:
 - [Claude Code](./claudeCode.md)
 - [Codex](./codex.md)
 - [其他终端智能体（pi / omp / Cursor / PAI）](./terminalAgents.md)
+- [Codex 本地代理配置](./codexProxy.md)

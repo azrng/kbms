@@ -64,6 +64,7 @@ export const softSidebar = [
             "communicationTest.md",
             "nodeJs.md",
             "nssm.md",
+            "githubPull.md",
             {
                 text: "数据库工具",
                 collapsible: true,

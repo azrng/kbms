@@ -1,3 +1,17 @@
+---
+title: RAG 与知识库系统核心技能学习清单
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - RAG
+  - 知识库
+---
+
 # RAG与知识库系统核心技能学习清单
 
 > 基于不同Embedding模型的选择与评估、知识库构建、文档解析、分块策略、多跳检索、Prompt工程、Agent系统等核心技能整理

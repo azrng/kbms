@@ -1,3 +1,22 @@
+---
+title: LangChain 电商客服分阶段实践路线
+lang: zh-CN
+date: 2026-12-24
+publish: true
+author: azrng
+isOriginal: true
+category:
+  - ai
+tag:
+  - LangChain
+  - RAG
+  - Agent
+---
+
+# LangChain 电商客服分阶段实践路线
+
+> 用一个真实的电商客服场景，把 LangChain 的核心组件按阶段串起来：从基础问答、对话记忆、RAG，到工具调用和复杂工作流。每个阶段只新增 1-2 个组件，边做边学。
+
 ### 阶段1：基础LLM交互 → 掌握核心组件
 
 **业务场景**：用户咨询商品基础信息（如"iPhone 15价格多少？"）
@@ -58,7 +77,6 @@
 **业务场景**：用户投诉处理（需多步骤：查订单→查物流→生成补偿方案→提交工单）
 
 ```
-python
 
 # 高级组件
 - LangGraph：定义状态机式工作流

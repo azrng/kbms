@@ -1114,3 +1114,35 @@ async function consumeStream(
 | 版本 | 日期 | 变更说明 |
 |------|------|----------|
 | 1.0 | 2026-05-29 | 初始版本，定义混合事件模式、控件类型系统、完整消息格式 |
+
+## 附录：ASP.NET Core 最小 SSE 示例
+
+使用 .NET 10 内置的 `TypedResults.ServerSentEvents` 推送流式数据：
+
+```csharp
+[HttpPost("chat")]
+[NoWrapper]
+[AllowAnonymous]
+public ServerSentEventsResult<string> Chat()
+{
+    return TypedResults.ServerSentEvents(GetHeartRateData());
+}
+
+private async IAsyncEnumerable<SseItem<string>> GetHeartRateData()
+{
+    while (true)
+    {
+        var heartRate = Random.Shared.Next(60, 100);
+        yield return new SseItem<string>($"数据如下:{heartRate}");
+
+        await Task.Delay(1000);
+    }
+}
+```
+
+客户端收到的数据形如：
+
+```text
+data: 数据如下:91
+data: 数据如下:62
+```

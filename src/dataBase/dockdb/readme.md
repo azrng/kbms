@@ -117,3 +117,7 @@ while (reader.Read()) { /* 处理数据 */ }
 | Quack 扩展 | 1693647 | 远程协议扩展 |
 | DuckDB.NET.Data.Full | 1.5.3 | .NET ADO.NET Provider |
 | 目标框架 | .NET 8.0+ | 最低要求 |
+
+---
+
+> 纯 C# 实现、无需 native DLL 的 Quack 协议 ADO.NET 提供程序见 [Azrng.DuckDB.Quack 介绍](./quack.md)。
