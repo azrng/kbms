@@ -9,3 +9,20 @@ src/.vuepress/dist/
 .codegraph
 .cursor
 .codex
+# AI rule 本地产物、AI 工具目录与本地调试文件（use-ai-rule 生成，勿提交）
+use-ai-rule*
+.ai-rule-feedback.md
+.agents/
+.zcode/
+.claude/
+.dotnet/
+.codex/
+.pi/
+.cursor/
+.codegraph/
+.learnings/
+.artifacts/
+artifacts/
+.env
+.env.local
+.env.*.local
