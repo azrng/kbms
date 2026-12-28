@@ -1,7 +1,7 @@
 ---
 title: Codex 本地代理配置指南
 lang: zh-CN
-date: 2026-12-24
+date: 2026-12-28
 publish: true
 author: azrng
 isOriginal: true
@@ -187,5 +187,73 @@ curl.exe -s -m 8 -o NUL -w "%{http_code}`n" -x http://127.0.0.1:7890 https://api
 - "正在重新连接 + request timed out" ≠ WebSocket 失败；先核对 WS 是否已禁，再查回环端口有没有人监听。
 - 桌面端 + ChatGPT 登录态下 `base_url` 指向本地端口是正常设计，不是配置错误；删它等于换路线，需连带配好代理或 key。
 - 配置与环境变量改动只对新进程生效，验证前必须完全退出并重开 Codex。
+
+## 模型链路正常但仍弹"正在重新连接"：定位后台组件连接
+
+适用条件：已按上文判据确认回环端口无注入、`config.toml` 无本地 provider、经代理的模型链路探测正常，但"正在重新连接"仍出现。此时弹窗来源多半不是模型请求，而是其他组件的后台连接，按下面顺序定位。
+
+### 第一步：读桌面端自己的日志，别猜
+
+桌面端 Sentry 面包屑记录了每条失败连接及其原因：
+
+```powershell
+Get-Content "$env:APPDATA\Codex\web\Codex\sentry\scope_v3.json" -Raw
+```
+
+搜 `rendezvous` / `noise_reason` / `timed_out` / `error`。典型形态：
+
+```
+[tpp-local-executor] Local Work executor rendezvous unavailable ...
+codex_exec_server::remote: ... failed to connect to rendezvous
+  noise_reason="websocket_error" io_error_kind="timed_out"
+```
+
+即 code mode / Local Work executor 的 rendezvous WebSocket 连不上。注意 `responses_websockets = false` 只禁模型 API 的 WS，**管不到这类组件的 WS**——禁了 WS 仍可能出现 WS 超时。
+
+### 第二步：找出绕过代理的直连
+
+```powershell
+# 间隔数秒反复采样；持续出现的 443 SYN 即"有组件不走代理"
+Get-NetTCPConnection | Where-Object State -eq SynSent |
+  Select-Object OwningProcess,RemoteAddress,RemotePort
+```
+
+用 `Get-Process -Id <pid>` 确认归属进程，`nslookup <ip>` 反解目标域名。常见根因组合：**某组件不读系统代理**（Rust/Go 侧 WS 库、Node 进程普遍如此，`ProxyEnable=1` 只对认它的组件生效）+ 目标域名 DNS 解析被污染 → 直连打黑洞 IP → 持续超时。
+
+另一个常见诱因：`~/.codex/.env` 丢失（清理工具、重装、迁移都可能清掉它），导致进程不再显式继承代理变量。复发排查第一步先确认它还在：
+
+```powershell
+Test-Path "$env:USERPROFILE\.codex\.env"
+```
+
+### 修复（按序）
+
+1. 重建 `~/.codex/.env`（`HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` 三行，见前文），完全退出桌面端重开，让进程树显式继承代理；
+2. 仍见直连 SYN 超时 → 开代理客户端 **TUN/虚拟网卡模式**，接管无视代理环境变量的直连流量，这是最稳兜底；
+3. 临时缓解：关闭对应后台功能（如 code mode/"本地工作"），覆盖层消失，模型对话不受影响。
+
+## 解析出可疑 IP：先判 DNS 污染还是本机中毒
+
+看到 `chatgpt.com` 之类域名解析出奇怪的 IP，第一反应往往是"中毒了"。多数情况其实是网络链路的 DNS 污染，按下面顺序判定，避免对着干净的机器白查。
+
+### 判定层级：污染在网络链路还是本机
+
+| 步骤 | 命令 | 判读 |
+| --- | --- | --- |
+| 1. 看答案是否漂移 | 连续多次 `nslookup <域名>` | 每次结果不同 → 注入特征；固定假 IP → 才像静态劫持 |
+| 2. 换上游对照 | `nslookup <域名> <路由器IP>` 与 `nslookup <域名> 8.8.8.8` 各查一次 | 两边一样中毒 → 污染在链路（UDP 53 应答被注入），本机无辜；只有本机中毒 → 查本机 |
+| 3. 同网络旁证 | 手机连同一路由器查同域名 | 同样中毒 → 实锤链路污染 |
+| 4. 反解污染 IP | `nslookup <ip>` | 投毒答案惯用社交网站老 IP 段，且每次乱跳 |
+| 5. 判断意图 | `curl.exe -s -m 4 -o NUL -w "%{http_code} %{exitcode}" --noproxy '*' https://<ip>/ -k` | 端口黑洞（超时）→ 干扰目的；假站上起真服务收凭据 → 才是恶意投毒 |
+
+危害边界：污染只投毒答案、让连接超时，影响面仅限"不走代理、不自己加密 DNS 的程序连不上"。
+
+### 补充教训
+
+- 弹窗文案与失败原因无关，模型链路 ≠ 弹窗来源：先读程序自己的日志，再找覆盖层背后的真实连接。
+- "正在重新连接"按三源顺序排查：回环端口注入（上一章）→ 后台组件连接绕过代理（本章上节）→ 网络层污染/阻断（本章）。
+- 判定污染与中毒，先做换上游对照实验定位污染层级；污染 IP 的端口状态辨意图：黑洞=干扰，假站=钓鱼。
+- 代理配置要显式（`.env` 或用户级环境变量），不能只依赖系统代理——总有无视它的组件；彻底兜底靠 TUN。
+- 配置丢失（如 `.env` 被清理工具清掉）应是每次复发排查的第一步检查项。
 
 官方参考：[Codex 环境变量说明](https://learn.chatgpt.com/docs/config-file/environment-variables)、[Codex 高级配置说明](https://learn.chatgpt.com/docs/config-file/config-advanced)。
