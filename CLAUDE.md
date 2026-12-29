@@ -85,24 +85,22 @@ export const aiSidebar = [
 ```
 src/ai/prompts/
 ├── README.md              # 索引目录
-├── text/                  # 文本提示词
-│   ├── prompt-writing.md
-│   ├── coding-experts.md
-│   └── ...
-└── images/                # 图片提示词
-    ├── id-photos.md
-    ├── art-photos.md
-    └── ...
+├── lifePrompt.md          # 生活提示词（决策、学习、Paul Young 十条等）
+├── workPrompt.md          # 工作提示词（开发、文档生成、角色扮演等）
+└── wechatEmoji.md         # 微信动态表情包制作提示词（分步版）
 ```
+
+目录为扁平结构，新提示词按主题并入上述文件对应章节，不要新建分类子目录；
+同时更新 `README.md` 索引与 `src/.vuepress/sidebar/ai.ts` 的「提示词库」children。
 
 ## 常用命令
 
 ```bash
-# 启动开发服务器
-pnpm dev
+# 启动开发服务器（http://localhost:9001/kbms/）
+pnpm docs:dev
 
 # 构建项目
-pnpm build
+pnpm docs:build
 
 # 生成 UUID
 node -e "console.log(require('crypto').randomUUID())"
