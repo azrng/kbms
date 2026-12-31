@@ -351,13 +351,13 @@ DBCHM 是一款数据库文档生成工具！ 该工具从最初支持chm文档�
 
 ### 内网穿透
 
-#### p2p-tunnel
+#### linker
 > 有老哥强烈推荐
 
 1. 这是一个内网穿透项目，包括p2p打洞穿透，服务器代理穿透，还包含了一些有趣的功能
 2. 除了rudp([LiteNetLib](https://github.com/RevenantX/LiteNetLib))，其它代码都是手写，所以代码量，内存占用率，都比较小，速度也比较快。
 
-仓库地址：[https://github.com/snltty/p2p-tunnel](https://github.com/snltty/p2p-tunnel)
+仓库地址：[https://github.com/snltty/linker](https://github.com/snltty/linker)
 
 #### NSmartProxy
 NSmartProxy 是一款强大开源的内网穿透工具，采用.NET CORE的全异步模式打造。
